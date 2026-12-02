@@ -2,7 +2,7 @@
   "name": "gladys-schneider-wiser-home-odace-unica",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Schneider Wiser Home (Odace, Unica) external integration for Gladys Assistant.",
   "type": "module",
   "main": "index.js",
   "scripts": {

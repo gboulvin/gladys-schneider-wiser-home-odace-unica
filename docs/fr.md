@@ -1,21 +1,23 @@
 # Schneider Wiser Home
 
-Intégration Schneider Wiser Home (Odace, Unica) pour Gladys Assistant.
+Pilotez vos interrupteurs, variateurs et thermostats Schneider Wiser (Odace, Unica, France) depuis Gladys, via le cloud Schneider.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
-2. Cherchez **Schneider Wiser Home** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+Dans Gladys, ouvrez **Intégrations**, puis la boutique des intégrations externes. Cherchez **Schneider Wiser Home** et cliquez sur **Installer**. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration**, saisissez l'e-mail et le mot de passe du compte de votre application Wiser Home, puis enregistrez. **Tester la connexion** les vérifie. L'intervalle de rafraîchissement (60 s minimum, 300 s par défaut) fixe la fréquence de lecture du cloud. L'intégration n'utilise que le cloud Schneider (pas de connexion locale) et vise la France.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Ouvrez l'onglet Découverte : interrupteurs, variateurs (marche/arrêt et luminosité) et thermostats (température et consigne) apparaissent. Ajoutez-les à vos tableaux de bord et scènes. Les changements faits au mur ou dans l'appli Wiser apparaissent au rafraîchissement suivant.
+
+## Scènes et tableaux de bord
+
+**Déclencheurs** : _Interrupteur ou variateur modifié_ (filtre par appareil et nouvel état) et _Appareil hors ligne_. **Actions** : _Rafraîchir les appareils Wiser_ et _Régler la consigne d'un thermostat_ (5 à 30 °C). **Widget** : _Vue d'ensemble Wiser_ affiche les températures des thermostats, l'état du cloud, le nombre d'appareils et un bouton de rafraîchissement.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-schneider-wiser-home-odace-unica/issues).
+Une question, un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-schneider-wiser-home-odace-unica/issues).

@@ -1,20 +1,22 @@
 # Schneider Wiser Home
 
-Interrupteurs et thermostats Schneider Wiser (France)
+Control your Schneider Wiser switches, dimmers and thermostats (Odace, Unica, France) from Gladys, through the Schneider cloud.
 
 ## Installation
 
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Schneider Wiser Home** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
+In Gladys, open **Integrations**, then the external integrations store. Search for **Schneider Wiser Home** and click **Install**. Wait for the container to start.
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab and enter the email and password of your Wiser Home app account, then save. Use **Test the connection** to check them. The refresh interval (60 s minimum, 300 s by default) sets how often the cloud is read. The integration only uses the Schneider cloud (no local connection) and is meant for France.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+Open the Discovery tab: switches, dimmers (on/off and brightness) and thermostats (temperature and target) show up. Add them to your dashboards and scenes. Changes made on the wall or in the Wiser app appear at the next refresh.
+
+## Scenes and dashboards
+
+**Triggers**: _Switch or dimmer changed_ (filter by device and new state) and _Device offline_. **Actions**: _Refresh the Wiser devices_ and _Set a thermostat target_ (5 to 30 °C). **Widget**: _Wiser overview_ shows the thermostat temperatures, the cloud status, the device counts and a refresh button.
 
 ## Help
 
