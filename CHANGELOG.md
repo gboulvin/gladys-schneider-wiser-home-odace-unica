@@ -26,3 +26,7 @@ the notes of the version's GitHub Release.
 - The template demo devices, the Open-Meteo weather example and their tests.
 
 [Unreleased]: https://github.com/gboulvin/gladys-schneider-wiser-home-odace-unica/commits/main
+
+### Fixed
+
+- Manifest: the `email` field now uses the `string` type (`text` is not a valid field type), which the store admission check rejected.
