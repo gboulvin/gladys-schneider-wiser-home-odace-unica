@@ -21,6 +21,10 @@ the notes of the version's GitHub Release.
 - The cloud API routes are an assumption (Schneider documents none): to be validated against a real Wiser Home account.
 - The SDK was already at its latest version (`@gladysassistant/integration-sdk` 0.16.1).
 
+### Fixed
+
+- Manifest: the `email` field now uses the `string` type (`text` is not a valid field type), which the store admission check rejected.
+
 ### Removed
 
 - The template demo devices, the Open-Meteo weather example and their tests.
