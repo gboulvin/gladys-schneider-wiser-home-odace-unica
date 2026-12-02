@@ -3,79 +3,88 @@
   "type": "device",
   "name": "Schneider Wiser Home",
   "description": {
-    "en": "Interrupteurs et thermostats Schneider Wiser (France)",
-    "fr": "Intégration Schneider Wiser Home (Odace, Unica) pour Gladys Assistant.",
-    "de": "Schneider Wiser Home (Odace, Unica)-Integration für Gladys Assistant.",
-    "es": "Integración de Schneider Wiser Home (Odace, Unica) para Gladys Assistant."
+    "en": "Control Schneider Wiser switches, dimmers and thermostats (Odace, Unica)",
+    "fr": "Pilotez interrupteurs, variateurs et thermostats Schneider Wiser (Odace, Unica)",
+    "de": "Schneider Wiser Schalter, Dimmer und Thermostate (Odace, Unica) steuern",
+    "es": "Controle interruptores, reguladores y termostatos Schneider Wiser (Odace, Unica)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-schneider-wiser-home-odace-unica:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-schneider-wiser-home-odace-unica/main/cover.png",
   "categories": ["lighting", "climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of your Wiser Home app. The integration reads your switches, dimmers and thermostats from the Schneider cloud.",
+        "fr": "Connectez-vous avec le compte de votre application Wiser Home. L'intégration lit vos interrupteurs, variateurs et thermostats depuis le cloud Schneider.",
+        "de": "Melden Sie sich mit dem Konto Ihrer Wiser-Home-App an. Die Integration liest Schalter, Dimmer und Thermostate aus der Schneider-Cloud.",
+        "es": "Inicie sesión con la cuenta de su aplicación Wiser Home. La integración lee interruptores, reguladores y termostatos desde la nube de Schneider."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "text",
+      "label": {
+        "en": "Email",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "Email of your Wiser Home account.",
+        "fr": "E-mail de votre compte Wiser Home.",
+        "de": "E-Mail Ihres Wiser-Home-Kontos.",
+        "es": "Correo de su cuenta Wiser Home."
+      },
+      "placeholder": {
+        "en": "e.g. name@example.com",
+        "fr": "ex. nom@exemple.fr",
+        "de": "z. B. name@beispiel.de",
+        "es": "p. ej. nombre@ejemplo.es"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "description": {
+        "en": "Password of your Wiser Home account.",
+        "fr": "Mot de passe de votre compte Wiser Home.",
+        "de": "Passwort Ihres Wiser-Home-Kontos.",
+        "es": "Contraseña de su cuenta Wiser Home."
+      },
+      "required": true
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura de la nube, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,65 +94,180 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "switch_changed",
+      "label": {
+        "en": "Switch or dimmer changed",
+        "fr": "Interrupteur ou variateur modifié",
+        "de": "Schalter oder Dimmer geändert",
+        "es": "Interruptor o regulador modificado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A switch or dimmer was turned on or off (wall button or app).",
+        "fr": "Un interrupteur ou variateur a été allumé ou éteint (bouton mural ou appli).",
+        "de": "Ein Schalter oder Dimmer wurde ein- oder ausgeschaltet (Wandtaster oder App).",
+        "es": "Un interruptor o regulador se encendió o apagó (pulsador o app)."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteint",
+                "de": "Aus",
+                "es": "Apagado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_offline",
+      "label": {
+        "en": "Device offline",
+        "fr": "Appareil hors ligne",
+        "de": "Gerät offline",
+        "es": "Dispositivo sin conexión"
+      },
+      "description": {
+        "en": "A Wiser device is no longer reachable by the cloud.",
+        "fr": "Un appareil Wiser n'est plus joignable par le cloud.",
+        "de": "Ein Wiser-Gerät ist für die Cloud nicht mehr erreichbar.",
+        "es": "Un dispositivo Wiser ya no es accesible desde la nube."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'appareil",
+            "de": "Gerätename",
+            "es": "Nombre del dispositivo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "refresh_devices",
+      "label": {
+        "en": "Refresh the Wiser devices",
+        "fr": "Rafraîchir les appareils Wiser",
+        "de": "Wiser-Geräte aktualisieren",
+        "es": "Actualizar los dispositivos Wiser"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Read the Wiser cloud now.",
+        "fr": "Lit le cloud Wiser immédiatement.",
+        "de": "Liest die Wiser-Cloud sofort.",
+        "es": "Lee la nube Wiser de inmediato."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "devices",
+          "type": "number",
+          "label": {
+            "en": "Devices read",
+            "fr": "Appareils lus",
+            "de": "Gelesene Geräte",
+            "es": "Dispositivos leídos"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_thermostat_setpoint",
+      "label": {
+        "en": "Set a thermostat target",
+        "fr": "Régler la consigne d'un thermostat",
+        "de": "Thermostat-Sollwert setzen",
+        "es": "Fijar la consigna de un termostato"
+      },
+      "description": {
+        "en": "Set the target temperature of a Wiser thermostat.",
+        "fr": "Règle la température cible d'un thermostat Wiser.",
+        "de": "Setzt die Zieltemperatur eines Wiser-Thermostats.",
+        "es": "Fija la temperatura objetivo de un termostato Wiser."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +275,61 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          },
           "required": true
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Target (°C)",
+            "fr": "Consigne (°C)",
+            "de": "Sollwert (°C)",
+            "es": "Consigna (°C)"
+          },
+          "required": true,
+          "default": 19,
+          "min": 5,
+          "max": 30
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "applied",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Target applied",
+            "fr": "Consigne appliquée",
+            "de": "Sollwert angewendet",
+            "es": "Consigna aplicada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
+      "key": "wiser_overview",
+      "label": {
+        "en": "Wiser overview",
+        "fr": "Vue d'ensemble Wiser",
+        "de": "Wiser-Übersicht",
+        "es": "Resumen Wiser"
+      },
       "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+        "en": "Thermostat temperatures, cloud status, device counts and a refresh button.",
+        "fr": "Températures des thermostats, état du cloud, nombre d'appareils et bouton de rafraîchissement.",
+        "de": "Thermostat-Temperaturen, Cloud-Status, Geräteanzahl und Aktualisieren-Taste.",
+        "es": "Temperaturas de termostatos, estado de la nube, dispositivos y botón de actualización."
       },
       "icon": "activity",
-      "action_timeout_seconds": 15
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["FR"]
 }
