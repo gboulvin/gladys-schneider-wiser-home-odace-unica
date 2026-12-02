@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - First version of the Schneider Wiser Home integration (Odace, Unica; France, cloud): switches, dimmers and thermostats discovered from the Wiser cloud, with commands and periodic refresh.
@@ -29,4 +31,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, the Open-Meteo weather example and their tests.
 
-[Unreleased]: https://github.com/gboulvin/gladys-schneider-wiser-home-odace-unica/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-schneider-wiser-home-odace-unica/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-schneider-wiser-home-odace-unica/releases/tag/v1.1.0
